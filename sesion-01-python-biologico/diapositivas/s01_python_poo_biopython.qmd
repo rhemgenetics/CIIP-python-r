@@ -8,6 +8,7 @@ title-slide-attributes:
 format:
   revealjs:
     theme: simple
+    logo: logo_ciip.png
     slide-number: true
     transition: fade
     width: 1600
@@ -30,7 +31,7 @@ execute:
   background-color: #F8FAFC;
 }
 
-/* Portada institucional oscura con patrón geométrico sutil */
+/* Portada institucional oscura con espacio superior reservado para el logo grande */
 .reveal .slides section[data-background-color="#0D2546"] {
   background-image:
     linear-gradient(135deg, rgba(22, 54, 96, 0.55) 25%, transparent 25%),
@@ -39,6 +40,10 @@ execute:
     linear-gradient(315deg, rgba(10, 29, 56, 0.65) 25%, #0D2546 25%);
   background-size: 160px 160px;
   color: #FFFFFF !important;
+}
+
+.reveal .slides section#title-slide {
+  padding-top: 160px !important;
 }
 
 .reveal .slides section[data-background-color="#0D2546"] h1,
@@ -59,13 +64,35 @@ execute:
   color: #E2E8F0 !important;
 }
 
-/* Encabezados de diapositivas de contenido */
+/* Encabezados desplazados a la derecha y alineados con la base del logo */
 .reveal h2 {
   color: #0D2546;
   font-weight: 700;
   border-bottom: 4px solid #36B6C9;
-  padding-bottom: 10px;
+  padding-left: 380px;
+  padding-top: 42px;
+  padding-bottom: 14px;
+  min-height: 155px;
+  box-sizing: border-box;
   margin-bottom: 24px;
+}
+
+/* Logo CIIP LATAM al triple de tamaño en la esquina superior izquierda */
+.reveal .slide-logo {
+  display: block !important;
+  position: fixed !important;
+  top: 20px !important;
+  left: 30px !important;
+  right: auto !important;
+  bottom: auto !important;
+  max-height: 80px !important;
+  height: 80px !important;
+  width: auto !important;
+  background-color: #0D2546;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(13, 37, 70, 0.18);
+  z-index: 30;
 }
 
 /* Insignia numérica estilo plantilla CIIP LATAM */
@@ -107,6 +134,9 @@ execute:
 }
 </style>
 
+```{mermaid}
+
+```
 ## Tabla de Contenido
 
 Construiremos un *pipeline* bioinformático reproducible de principio a fin para auditar regiones codificantes (CDS) de genes de relevancia clínica:

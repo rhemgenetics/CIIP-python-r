@@ -84,9 +84,11 @@ Por seguridad, Windows bloquea la activación de entornos virtuales en PowerShel
 1. **Obtener el repositorio del curso:**
    * **Opción A (Con Git en terminal):**
      ```bash
-     git clone [https://github.com/rhemgenetics/CIIP-modulo2-python-r.git](https://github.com/rhemgenetics/CIIP-modulo2-python-r.git)
+     git clone [https://github.com/rhemgenetics/CIIP-python-r.git](https://github.com/rhemgenetics/CIIP-python-r.git)
      ```
-   * **Opción B (Sin terminal):** Entra a [github.com/rhemgenetics/CIIP-modulo2-python-r](https://github.com/rhemgenetics/CIIP-modulo2-python-r), haz clic en el botón verde **`<> Code` -> `Download ZIP`** y descomprime la carpeta en tus Documentos.
+   * **Opción B (Sin terminal):** Entra a [github.com/rhemgenetics/CIIP-python-r](https://github.com/rhemgenetics/CIIP-python-r), haz clic en el botón verde **`<> Code` -> `Download ZIP`** y descomprime la carpeta en tus Documentos.
+
+2. **Abrir el proyecto:** En VS Code ve a **`File -> Open Folder...`** y selecciona la carpeta **`CIIP-python-r`**.
 
 2. **Abrir el proyecto:** En VS Code ve a **`File -> Open Folder...`** y selecciona la carpeta **`CIIP-modulo2-python-r`**.
 
