@@ -1,8 +1,10 @@
 ---
-title: "Programación Científica en Python para Bioestadística"
+title: "Programación Científica en Python y R para Bioestadística"
 subtitle: "Sesión 1: Biopython, Programación Orientada a Objetos (POO), Pandas y Seaborn"
 author: "Dr. Eric Jonathan Maciel Cruz"
-institute: "CIIP — Módulo 2"
+institute: "Presentado por CIIP LATAM — Centro de Investigación e Innovación Profesional"
+title-slide-attributes:
+  data-background-color: "#0D2546"
 format:
   revealjs:
     theme: simple
@@ -14,29 +16,116 @@ format:
     code-line-numbers: true
     highlight-style: github
     embed-resources: true
-    footer: "Módulo 2 | Sesión 1: Python Biológico (POO, Biopython, Pandas y Seaborn)"
+    footer: "CIIP LATAM | Programación Científica en Python y R para Bioestadística"
 execute:
   echo: true
   eval: false
 ---
 
-## Ruta de la Sesión 1
+<style>
+/* Identidad Visual CIIP LATAM (#0D2546 Azul Marino + #36B6C9 Cian) */
+.reveal {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #0D2546;
+  background-color: #F8FAFC;
+}
+
+/* Portada institucional oscura con patrón geométrico sutil */
+.reveal .slides section[data-background-color="#0D2546"] {
+  background-image:
+    linear-gradient(135deg, rgba(22, 54, 96, 0.55) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(22, 54, 96, 0.55) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(10, 29, 56, 0.65) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(10, 29, 56, 0.65) 25%, #0D2546 25%);
+  background-size: 160px 160px;
+  color: #FFFFFF !important;
+}
+
+.reveal .slides section[data-background-color="#0D2546"] h1,
+.reveal .slides section[data-background-color="#0D2546"] h2 {
+  color: #FFFFFF !important;
+  border-bottom: none !important;
+}
+
+.reveal .slides section[data-background-color="#0D2546"] .subtitle {
+  color: #36B6C9 !important;
+  font-weight: 600;
+  font-size: 1.3em;
+  margin-top: 0.4em;
+}
+
+.reveal .slides section[data-background-color="#0D2546"] .quarto-title-author-name,
+.reveal .slides section[data-background-color="#0D2546"] .quarto-title-affiliation {
+  color: #E2E8F0 !important;
+}
+
+/* Encabezados de diapositivas de contenido */
+.reveal h2 {
+  color: #0D2546;
+  font-weight: 700;
+  border-bottom: 4px solid #36B6C9;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+
+/* Insignia numérica estilo plantilla CIIP LATAM */
+.tema-badge {
+  display: inline-block;
+  background-color: #0D2546;
+  color: #36B6C9;
+  font-weight: 800;
+  padding: 2px 14px;
+  border-radius: 6px;
+  margin-right: 12px;
+  font-size: 0.85em;
+  vertical-align: middle;
+}
+
+/* Tablas corporativas */
+.reveal table th {
+  background-color: #0D2546;
+  color: #FFFFFF;
+}
+
+.reveal table tr:nth-child(even) {
+  background-color: #EEF4F8;
+}
+
+/* Pie de página y numeración */
+.reveal .footer {
+  color: #0D2546 !important;
+  font-weight: 600;
+  font-size: 0.55em !important;
+}
+
+.reveal .slide-number {
+  background-color: #0D2546 !important;
+  color: #36B6C9 !important;
+  font-weight: bold;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+</style>
+
+## Tabla de Contenido
 
 Construiremos un *pipeline* bioinformático reproducible de principio a fin para auditar regiones codificantes (CDS) de genes de relevancia clínica:
 
 1. **Entorno Aislado (`.venv`):** Configuración reproducible de dependencias en terminal y VS Code.
 2. **Biopython Básico (`Bio.Seq`):** Operaciones del Dogma Central de la Biología Molecular.
 3. **Programación Orientada a Objetos (POO):** Diseño de la clase `Secuencia` con validación biológica.
-4. **Ciencia de Datos Genómicos (`Pandas` + `Seaborn`):** Parseo de FASTA, agregación estadística y visualización de grado publicación.
+4. **Ciencia de Datos Genómicos (`Pandas` + `Seaborn`):** Parseo de FASTA, agregación estadística y visualización científica.
+5. **Repositorios Reales (`NCBI RefSeq`):** Descarga automatizada con `Bio.Entrez` y análisis de transcritos humanos.
+6. **Taller Práctico y Rúbrica:** Guía de evaluación aplicada.
 
 ::: {.callout-tip}
-## Dinámica de trabajo
+## Dinámica de trabajo en aula
 Abre `sesion-01-python-biologico/practica/s01_practica_alumno.py` en VS Code y ejecuta cada bloque con **`Ctrl + Enter`**.
 :::
 
 ---
 
-## Paso 0: Entorno Virtual en Terminal (`.venv`)
+## [01]{.tema-badge} Entorno Virtual en Terminal (`.venv`)
 
 Aislar las librerías evita conflictos entre versiones de Python y mantiene limpio el repositorio de Git.
 
@@ -67,7 +156,7 @@ pip install -r requirements.txt
 
 ---
 
-## 1. De Texto Plano (`str`) a Objetos `Bio.Seq`
+## [02]{.tema-badge} De Texto Plano (`str`) a Objetos `Bio.Seq`
 
 Un `str` de Python trata el ADN como cualquier cadena de texto; un objeto `Seq` incorpora reglas y operaciones bioquímicas nativas.
 
@@ -95,7 +184,7 @@ La antigua función `GC()` fue reemplazada por `gc_fraction()`, que retorna una 
 
 ---
 
-## 2. ¿Por qué POO en Bioinformática?
+## [03]{.tema-badge} ¿Por qué POO en Bioinformática?
 
 Cuando analizamos decenas de loci clínicos, las variables sueltas se vuelven frágiles y propensas a errores silenciosos.
 
@@ -114,7 +203,7 @@ flowchart LR
 
 ---
 
-## Anatomía de una Clase en Python
+## [03]{.tema-badge} Anatomía de una Clase en Python
 
 Una **clase** (`class`) es el plano estructural; cada gen cargado en memoria es una **instancia** u objeto independiente.
 
@@ -127,7 +216,7 @@ Una **clase** (`class`) es el plano estructural; cada gen cargado en memoria es 
 
 ---
 
-## Implementación: Constructor y Validación
+## [03]{.tema-badge} Implementación: Constructor y Validación
 
 ```python
 class Secuencia:
@@ -150,7 +239,7 @@ class Secuencia:
 
 ---
 
-## Implementación: Métodos Moleculares y Exportación
+## [03]{.tema-badge} Implementación: Métodos y Exportación
 
 ```python
     def calcular_gc(self) -> float:
@@ -176,7 +265,7 @@ class Secuencia:
 
 ---
 
-## 3. Pipeline: FASTA $\rightarrow$ Objetos $\rightarrow$ Pandas
+## [04]{.tema-badge} Pipeline: FASTA $\rightarrow$ Objetos $\rightarrow$ Pandas
 
 Integramos `Bio.SeqIO` para leer registros FASTA, instanciar objetos `Secuencia` y tabular resultados con `pd.DataFrame`.
 
@@ -202,7 +291,7 @@ resumen_grupos = (
 
 ---
 
-## 4. Visualización Científica con Seaborn
+## [05]{.tema-badge} Visualización Científica con Seaborn
 
 Principios aplicados en el Bloque 4 para figuras de reporte o publicación:
 
@@ -213,14 +302,35 @@ Principios aplicados en el Bloque 4 para figuras de reporte o publicación:
 
 ---
 
-## Taller Práctico y Rúbrica (10 pts)
+## [06]{.tema-badge} Taller Práctico y Rúbrica (10 pts)
 
-Completa los espacios **`# TODO` (1 al 9)** en `s01_practica_alumno.py` y verifica que todo el script ejecute sin errores:
+Activa los ejercicios **`# TODO` (1 al 6)** en `s01_practica_alumno.py` y verifica que todo el script ejecute sin errores:
 
 | Criterio | Puntos | Indicador de Logro |
 | :--- | :---: | :--- |
-| **1. Clase `Secuencia` (POO)** | **2.5** | Validación `ValueError`, atributos limpios, métodos funcionales y `__len__`. |
-| **2. Biopython (`SeqIO` / `Seq`)** | **2.5** | Parseo dinámico de FASTA y cálculo correcto de transcripción, traducción y `%GC`. |
-| **3. Tabulación en Pandas** | **2.5** | `DataFrame` ordenado por `%GC` y tabla resumen agrupada por categoría. |
-| **4. Gráfico en Seaborn** | **2.5** | Figura clara con leyenda bien ubicada, ejes etiquetados y exportada a PNG. |
+| **1. Clase `Secuencia` (POO)** | **2.5** | Activación correcta de transcripción y traducción sin errores de ejecución. |
+| **2. Tabulación en Pandas** | **2.5** | `DataFrame` ordenado de mayor a menor por `%GC`. |
+| **3. Gráfico en Seaborn** | **2.5** | Figura comparativa coloreada por categoría funcional y exportada a PNG. |
+| **4. Descarga NCBI RefSeq** | **2.5** | Extracción real de CDS humanos y gráfico de longitud proteica vs. `%GC`. |
 
+---
+
+## Consultas {background-color="#0D2546"}
+
+::: {style="margin-top: 80px; text-align: center;"}
+### [¿Preguntas o dudas sobre el código o la práctica?]{style="color: #36B6C9; font-size: 1.4em;"}
+
+Revisemos juntos la ejecución de sus bloques en VS Code y las gráficas exportadas en `output/`.
+:::
+
+---
+
+## Muchas gracias {background-color="#0D2546"}
+
+::: {style="margin-top: 60px; text-align: center;"}
+### [Nos vemos en la siguiente sesión]{style="color: #36B6C9; font-size: 1.5em;"}
+
+**Dr. Eric Jonathan Maciel Cruz**  
+Programación Científica en Python y R para Bioestadística  
+**CIIP LATAM** — Centro de Investigación e Innovación Profesional
+:::

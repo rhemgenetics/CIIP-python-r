@@ -442,7 +442,7 @@
   <meta name="generator" content="quarto-1.8.26">
 
   <meta name="author" content="Dr. Eric Jonathan Maciel Cruz">
-  <title>Programación Científica en Python para Bioestadística</title>
+  <title>Programación Científica en Python y R para Bioestadística</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -3949,8 +3949,8 @@ z-index: 1000;
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Programación Científica en Python para Bioestadística</h1>
+<section id="title-slide" data-background-color="#0D2546" class="quarto-title-block center">
+  <h1 class="title">Programación Científica en Python y R para Bioestadística</h1>
   <p class="subtitle">Sesión 1: Biopython, Programación Orientada a Objetos (POO), Pandas y Seaborn</p>
 
 <div class="quarto-title-authors">
@@ -3959,20 +3959,99 @@ z-index: 1000;
 Dr. Eric Jonathan Maciel Cruz 
 </div>
         <p class="quarto-title-affiliation">
-            CIIP — Módulo 2
+            Presentado por CIIP LATAM — Centro de Investigación e Innovación Profesional
           </p>
     </div>
 </div>
 
 </section>
-<section id="ruta-de-la-sesión-1" class="slide level2">
-<h2>Ruta de la Sesión 1</h2>
+<section class="slide level2">
+
+<style>
+
+.reveal {
+font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+color: #0D2546;
+background-color: #F8FAFC;
+}
+
+.reveal .slides section[data-background-color="#0D2546"] {
+background-image:
+linear-gradient(135deg, rgba(22, 54, 96, 0.55) 25%, transparent 25%),
+linear-gradient(225deg, rgba(22, 54, 96, 0.55) 25%, transparent 25%),
+linear-gradient(45deg, rgba(10, 29, 56, 0.65) 25%, transparent 25%),
+linear-gradient(315deg, rgba(10, 29, 56, 0.65) 25%, #0D2546 25%);
+background-size: 160px 160px;
+color: #FFFFFF !important;
+}
+.reveal .slides section[data-background-color="#0D2546"] h1,
+.reveal .slides section[data-background-color="#0D2546"] h2 {
+color: #FFFFFF !important;
+border-bottom: none !important;
+}
+.reveal .slides section[data-background-color="#0D2546"] .subtitle {
+color: #36B6C9 !important;
+font-weight: 600;
+font-size: 1.3em;
+margin-top: 0.4em;
+}
+.reveal .slides section[data-background-color="#0D2546"] .quarto-title-author-name,
+.reveal .slides section[data-background-color="#0D2546"] .quarto-title-affiliation {
+color: #E2E8F0 !important;
+}
+
+.reveal h2 {
+color: #0D2546;
+font-weight: 700;
+border-bottom: 4px solid #36B6C9;
+padding-bottom: 10px;
+margin-bottom: 24px;
+}
+
+.tema-badge {
+display: inline-block;
+background-color: #0D2546;
+color: #36B6C9;
+font-weight: 800;
+padding: 2px 14px;
+border-radius: 6px;
+margin-right: 12px;
+font-size: 0.85em;
+vertical-align: middle;
+}
+
+.reveal table th {
+background-color: #0D2546;
+color: #FFFFFF;
+}
+.reveal table tr:nth-child(even) {
+background-color: #EEF4F8;
+}
+
+.reveal .footer {
+color: #0D2546 !important;
+font-weight: 600;
+font-size: 0.55em !important;
+}
+.reveal .slide-number {
+background-color: #0D2546 !important;
+color: #36B6C9 !important;
+font-weight: bold;
+border-radius: 4px;
+padding: 4px 8px;
+}
+</style>
+</section>
+<section id="tabla-de-contenido" class="slide level2">
+<h2>Tabla de Contenido</h2>
 <p>Construiremos un <em>pipeline</em> bioinformático reproducible de principio a fin para auditar regiones codificantes (CDS) de genes de relevancia clínica:</p>
 <ol type="1">
 <li><strong>Entorno Aislado (<code>.venv</code>):</strong> Configuración reproducible de dependencias en terminal y VS Code.</li>
 <li><strong>Biopython Básico (<code>Bio.Seq</code>):</strong> Operaciones del Dogma Central de la Biología Molecular.</li>
 <li><strong>Programación Orientada a Objetos (POO):</strong> Diseño de la clase <code>Secuencia</code> con validación biológica.</li>
-<li><strong>Ciencia de Datos Genómicos (<code>Pandas</code> + <code>Seaborn</code>):</strong> Parseo de FASTA, agregación estadística y visualización de grado publicación.</li>
+<li><strong>Ciencia de Datos Genómicos (<code>Pandas</code> + <code>Seaborn</code>):</strong> Parseo de FASTA, agregación estadística y visualización científica.</li>
+<li><strong>Repositorios Reales (<code>NCBI RefSeq</code>):</strong> Descarga automatizada con <code>Bio.Entrez</code> y análisis de transcritos humanos.</li>
+<li><strong>Taller Práctico y Rúbrica:</strong> Guía de evaluación aplicada.</li>
 </ol>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -3980,7 +4059,7 @@ Dr. Eric Jonathan Maciel Cruz
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Dinámica de trabajo</strong></p>
+<p><strong>Dinámica de trabajo en aula</strong></p>
 </div>
 <div class="callout-content">
 <p>Abre <code>sesion-01-python-biologico/practica/s01_practica_alumno.py</code> en VS Code y ejecuta cada bloque con <strong><code>Ctrl + Enter</code></strong>.</p>
@@ -3988,8 +4067,8 @@ Dr. Eric Jonathan Maciel Cruz
 </div>
 </div>
 </section>
-<section id="paso-0-entorno-virtual-en-terminal-.venv" class="slide level2">
-<h2>Paso 0: Entorno Virtual en Terminal (<code>.venv</code>)</h2>
+<section id="entorno-virtual-en-terminal-.venv" class="slide level2">
+<h2><span class="tema-badge">01</span> Entorno Virtual en Terminal (<code>.venv</code>)</h2>
 <p>Aislar las librerías evita conflictos entre versiones de Python y mantiene limpio el repositorio de Git.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -4010,7 +4089,7 @@ Dr. Eric Jonathan Maciel Cruz
 </ul>
 </section>
 <section id="de-texto-plano-str-a-objetos-bio.seq" class="slide level2">
-<h2>1. De Texto Plano (<code>str</code>) a Objetos <code>Bio.Seq</code></h2>
+<h2><span class="tema-badge">02</span> De Texto Plano (<code>str</code>) a Objetos <code>Bio.Seq</code></h2>
 <p>Un <code>str</code> de Python trata el ADN como cualquier cadena de texto; un objeto <code>Seq</code> incorpora reglas y operaciones bioquímicas nativas.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href></a><span class="im">from</span> Bio.Seq <span class="im">import</span> Seq</span>
 <span id="cb3-2"><a href></a><span class="im">from</span> Bio.SeqUtils <span class="im">import</span> gc_fraction, molecular_weight</span>
@@ -4041,7 +4120,7 @@ Dr. Eric Jonathan Maciel Cruz
 </div>
 </section>
 <section id="por-qué-poo-en-bioinformática" class="slide level2">
-<h2>2. ¿Por qué POO en Bioinformática?</h2>
+<h2><span class="tema-badge">03</span> ¿Por qué POO en Bioinformática?</h2>
 <p>Cuando analizamos decenas de loci clínicos, las variables sueltas se vuelven frágiles y propensas a errores silenciosos.</p>
 <div class="cell" data-reveal="true" data-layout-align="default">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource default number-lines code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href></a>flowchart LR</span>
@@ -4066,7 +4145,7 @@ Dr. Eric Jonathan Maciel Cruz
 </div>
 </section>
 <section id="anatomía-de-una-clase-en-python" class="slide level2">
-<h2>Anatomía de una Clase en Python</h2>
+<h2><span class="tema-badge">03</span> Anatomía de una Clase en Python</h2>
 <p>Una <strong>clase</strong> (<code>class</code>) es el plano estructural; cada gen cargado en memoria es una <strong>instancia</strong> u objeto independiente.</p>
 <table class="caption-top">
 <colgroup>
@@ -4106,7 +4185,7 @@ Dr. Eric Jonathan Maciel Cruz
 </table>
 </section>
 <section id="implementación-constructor-y-validación" class="slide level2">
-<h2>Implementación: Constructor y Validación</h2>
+<h2><span class="tema-badge">03</span> Implementación: Constructor y Validación</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href></a><span class="kw">class</span> Secuencia:</span>
 <span id="cb5-2"><a href></a>    <span class="co">&quot;&quot;&quot;Molde para representar y analizar una secuencia codificante de ADN (CDS).&quot;&quot;&quot;</span></span>
 <span id="cb5-3"><a href></a></span>
@@ -4124,8 +4203,8 @@ Dr. Eric Jonathan Maciel Cruz
 <span id="cb5-15"><a href></a></span>
 <span id="cb5-16"><a href></a>        <span class="va">self</span>.seq <span class="op">=</span> Seq(secuencia_limpia)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="implementación-métodos-moleculares-y-exportación" class="slide level2">
-<h2>Implementación: Métodos Moleculares y Exportación</h2>
+<section id="implementación-métodos-y-exportación" class="slide level2">
+<h2><span class="tema-badge">03</span> Implementación: Métodos y Exportación</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href></a>    <span class="kw">def</span> calcular_gc(<span class="va">self</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
 <span id="cb6-2"><a href></a>        <span class="cf">return</span> <span class="bu">round</span>(gc_fraction(<span class="va">self</span>.seq) <span class="op">*</span> <span class="dv">100</span>, <span class="dv">2</span>)</span>
 <span id="cb6-3"><a href></a></span>
@@ -4147,7 +4226,7 @@ Dr. Eric Jonathan Maciel Cruz
 <span id="cb6-19"><a href></a>        }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="pipeline-fasta-rightarrow-objetos-rightarrow-pandas" class="slide level2">
-<h2>3. Pipeline: FASTA <span class="math inline">\(\rightarrow\)</span> Objetos <span class="math inline">\(\rightarrow\)</span> Pandas</h2>
+<h2><span class="tema-badge">04</span> Pipeline: FASTA <span class="math inline">\(\rightarrow\)</span> Objetos <span class="math inline">\(\rightarrow\)</span> Pandas</h2>
 <p>Integramos <code>Bio.SeqIO</code> para leer registros FASTA, instanciar objetos <code>Secuencia</code> y tabular resultados con <code>pd.DataFrame</code>.</p>
 <div class="cell" data-reveal="true" data-layout-align="default">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource default number-lines code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href></a>flowchart LR</span>
@@ -4176,7 +4255,7 @@ Dr. Eric Jonathan Maciel Cruz
 <span id="cb8-10"><a href></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="visualización-científica-con-seaborn" class="slide level2">
-<h2>4. Visualización Científica con Seaborn</h2>
+<h2><span class="tema-badge">05</span> Visualización Científica con Seaborn</h2>
 <p>Principios aplicados en el Bloque 4 para figuras de reporte o publicación:</p>
 <ul>
 <li><strong>Codificación visual accesible:</strong> Paleta <code>colorblind</code> para diferenciar roles funcionales (<em>Oncogén</em>, <em>Supresor Tumoral</em>, <em>Farmacogén</em>).</li>
@@ -4186,8 +4265,8 @@ Dr. Eric Jonathan Maciel Cruz
 </ul>
 </section>
 <section id="taller-práctico-y-rúbrica-10-pts" class="slide level2">
-<h2>Taller Práctico y Rúbrica (10 pts)</h2>
-<p>Completa los espacios <strong><code># TODO</code> (1 al 9)</strong> en <code>s01_practica_alumno.py</code> y verifica que todo el script ejecute sin errores:</p>
+<h2><span class="tema-badge">06</span> Taller Práctico y Rúbrica (10 pts)</h2>
+<p>Activa los ejercicios <strong><code># TODO</code> (1 al 6)</strong> en <code>s01_practica_alumno.py</code> y verifica que todo el script ejecute sin errores:</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 30%">
@@ -4205,31 +4284,47 @@ Dr. Eric Jonathan Maciel Cruz
 <tr class="odd">
 <td style="text-align: left;"><strong>1. Clase <code>Secuencia</code> (POO)</strong></td>
 <td style="text-align: center;"><strong>2.5</strong></td>
-<td style="text-align: left;">Validación <code>ValueError</code>, atributos limpios, métodos funcionales y <code>__len__</code>.</td>
+<td style="text-align: left;">Activación correcta de transcripción y traducción sin errores de ejecución.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>2. Biopython (<code>SeqIO</code> / <code>Seq</code>)</strong></td>
+<td style="text-align: left;"><strong>2. Tabulación en Pandas</strong></td>
 <td style="text-align: center;"><strong>2.5</strong></td>
-<td style="text-align: left;">Parseo dinámico de FASTA y cálculo correcto de transcripción, traducción y <code>%GC</code>.</td>
+<td style="text-align: left;"><code>DataFrame</code> ordenado de mayor a menor por <code>%GC</code>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>3. Tabulación en Pandas</strong></td>
+<td style="text-align: left;"><strong>3. Gráfico en Seaborn</strong></td>
 <td style="text-align: center;"><strong>2.5</strong></td>
-<td style="text-align: left;"><code>DataFrame</code> ordenado por <code>%GC</code> y tabla resumen agrupada por categoría.</td>
+<td style="text-align: left;">Figura comparativa coloreada por categoría funcional y exportada a PNG.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>4. Gráfico en Seaborn</strong></td>
+<td style="text-align: left;"><strong>4. Descarga NCBI RefSeq</strong></td>
 <td style="text-align: center;"><strong>2.5</strong></td>
-<td style="text-align: left;">Figura clara con leyenda bien ubicada, ejes etiquetados y exportada a PNG.</td>
+<td style="text-align: left;">Extracción real de CDS humanos y gráfico de longitud proteica vs. <code>%GC</code>.</td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="consultas" class="slide level2" data-background-color="#0D2546">
+<h2>Consultas</h2>
+<section id="preguntas-o-dudas-sobre-el-código-o-la-práctica" style="margin-top: 80px; text-align: center;">
+<h3><span style="color: #36B6C9; font-size: 1.4em;">¿Preguntas o dudas sobre el código o la práctica?</span></h3>
+<p>Revisemos juntos la ejecución de sus bloques en VS Code y las gráficas exportadas en <code>output/</code>.</p>
+</section>
+</section>
+<section id="muchas-gracias" class="slide level2" data-background-color="#0D2546">
+<h2>Muchas gracias</h2>
+<section id="nos-vemos-en-la-siguiente-sesión" style="margin-top: 60px; text-align: center;">
+<h3><span style="color: #36B6C9; font-size: 1.5em;">Nos vemos en la siguiente sesión</span></h3>
+<p><strong>Dr. Eric Jonathan Maciel Cruz</strong><br>
+Programación Científica en Python y R para Bioestadística<br>
+<strong>CIIP LATAM</strong> — Centro de Investigación e Innovación Profesional</p>
+</section>
 
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>Módulo 2 | Sesión 1: Python Biológico (POO, Biopython, Pandas y Seaborn)</p>
+<p>CIIP LATAM | Programación Científica en Python y R para Bioestadística</p>
 </div>
 </div></div>
 
