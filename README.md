@@ -14,7 +14,7 @@ Repositorio oficial de materiales prácticos, scripts reproducibles y reportes d
 
 ## Paso 1: Configuración del Entorno Virtual (Terminal en VS Code)
 
-Antes de ejecutar cualquier código en Python, abre la carpeta `CIIP-modulo2-python-r` en **VS Code**, abre la terminal integrada (`Terminal -> New Terminal`) y ejecuta los comandos según tu sistema operativo:
+Antes de ejecutar cualquier código en Python, abre la carpeta `CIIP-python-r` en **VS Code**, abre la terminal integrada (`Terminal -> New Terminal`) y ejecuta los comandos según tu sistema operativo:
 
 ### Windows (PowerShell)
 
