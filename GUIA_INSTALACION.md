@@ -90,8 +90,6 @@ Por seguridad, Windows bloquea la activación de entornos virtuales en PowerShel
 
 2. **Abrir el proyecto:** En VS Code ve a **`File -> Open Folder...`** y selecciona la carpeta **`CIIP-python-r`**.
 
-2. **Abrir el proyecto:** En VS Code ve a **`File -> Open Folder...`** y selecciona la carpeta **`CIIP-modulo2-python-r`**.
-
 3. **Crear y activar el entorno virtual (`.venv`):** Abre la terminal integrada (**`Terminal -> New Terminal`**) y ejecuta:
    * **Windows (PowerShell):**
      ```powershell
