@@ -1,0 +1,115 @@
+---
+title: "Sesión 3: Reportes Científicos Reproducibles y GitHub"
+subtitle: "Integración de texto, código y visualizaciones con Quarto y control de versiones"
+author: "CIIP LATAM — Programación Científica en Python y R"
+format:
+  revealjs:
+    theme: simple
+    logo: logo_ciip.png
+    slide-number: true
+    transition: fade
+    width: 1600
+    height: 900
+    margin: 0.08
+    code-line-numbers: true
+    highlight-style: github
+    embed-resources: true
+    footer: "CIIP LATAM | Programación Científica en Python y R para Bioestadística"
+execute:
+  echo: true
+  eval: false
+---
+
+```{=html}
+<style>
+.reveal {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1A1A1A;
+}
+.reveal h1, .reveal h2, .reveal h3 {
+  color: #0D2546;
+  font-weight: 700;
+}
+.reveal h2 {
+  border-bottom: 3px solid #36B6C9;
+  padding-bottom: 8px;
+  margin-left: 190px;
+}
+.reveal section::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  width: 150px;
+  height: 75px;
+  background-image: url("logo_ciip.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.callout-ciip {
+  background-color: #F0F8FA;
+  border-left: 6px solid #36B6C9;
+  padding: 16px 20px;
+  border-radius: 6px;
+  margin-top: 16px;
+}
+</style>
+```
+
+## Objetivos de la Sesión 3
+
+::: {.callout-ciip}
+**Meta práctica:** Construir un reporte biomédico reproducible en **Quarto (`.qmd`)** que combine narrativa clínica, código en R y gráficos en un solo entregable **HTML/PDF**, y publicarlo con control de versiones en **GitHub**[cite: 4].
+:::
+
+* **Programación literaria (Quarto / R Markdown):** Eliminar el ciclo manual de *copiar y pegar* tablas o figuras hacia Word[cite: 4].
+* **Anatomía de un `.qmd`:** Configurar metadatos en YAML, redactar en Markdown y ejecutar bloques de código[cite: 4].
+* **Versionamiento en GitHub:** Guardar el historial de cambios y respaldar el reporte en la nube[cite: 4].
+
+---
+
+## Anatomía de un Documento Quarto (`.qmd`)
+
+Todo archivo `.qmd` se divide en **3 piezas** fáciles de leer:
+
+1. **Encabezado YAML (entre `---`):** Define título, autor, fecha y formato de salida (`html` o `pdf`).
+   ```yaml
+   format:
+     html:
+       embed-resources: true
+       toc: true
+   ```
+2. **Texto narrativo en Markdown:** Títulos (`##`), listas (`*`), negritas (`**...**`) y cursivas para genes (`***CYP2D6***`).
+3. **Bloques ejecutables (*Chunks* `{r}`):** Código que se ejecuta al renderizar e inserta automáticamente tablas (`knitr::kable`) y figuras (`ggplot2`).
+
+---
+
+## Compilación en un Clic (`quarto render`)
+
+Al presionar el botón **Preview** en VS Code (o ejecutar `quarto render archivo.qmd` en la terminal):
+
+* Quarto ejecuta todo el código en R de arriba hacia abajo en una sesión limpia.
+* Incrusta las tablas y gráficas directamente dentro del documento final.
+* Con `embed-resources: true`, genera un **único archivo `.html`** autocontenido listo para enviarse por correo o subirse a GitHub (y con `format: pdf` genera PDF si se tiene TinyTeX instalado).
+
+---
+
+## Flujo Esencial de Git y GitHub en 4 Pasos
+
+Para respaldar y desplegar tu reporte sin complicaciones desde VS Code:
+
+1. **Crear repositorio en GitHub:** Nuevo repositorio público o privado (ej. `reporte-farmacogenomica-ciip`).
+2. **Preparar cambios (*Stage*):** En la pestaña **Control de código fuente** (`Ctrl + Shift + G`) de VS Code, haz clic en **`+`** junto a tu archivo `.qmd` y `.html`.
+3. **Registrar versión (*Commit*):** Escribe un mensaje claro (ej. `"Agrega reporte reproducible CYP2D6"`) y presiona **Commit**.
+4. **Subir a la nube (*Push*):** Haz clic en **Publish Branch / Sync Changes** para enviar tus archivos a GitHub.
+
+---
+
+## Práctica Guiada y Entregable (`practica/reporte_farmacogenomica.qmd`)
+
+1. Abre **`practica/reporte_farmacogenomica.qmd`** en VS Code.
+2. Activa los **4 `# TODO`** borrando únicamente el símbolo `#`:
+   * `# TODO 1` y `# TODO 2`: Índice lateral (`toc: true`) y código plegable (`code-fold: true`).
+   * `# TODO 3`: Tabla resumen formateada con `knitr::kable()`.
+   * `# TODO 4`: Línea clínica de referencia en la figura de *CYP2D6*.
+3. Presiona **Preview** para generar **`reporte_farmacogenomica.html`** y sube ambos archivos (`.qmd` y `.html`) a tu repositorio de GitHub[cite: 4].

@@ -1,0 +1,49 @@
+id_paciente,edad,sexo,gen_alterado,tmb_mut_mb,pdl1_pct,respuesta_inmuno,slp_meses
+PAC-001,43,Femenino,EGFR,6.2,76,No Respondedor,6.5
+PAC-002,47,Femenino,EGFR,1.5,64,No Respondedor,1.5
+PAC-003,56,Femenino,TP53,21.1,85,Respondedor,26.4
+PAC-004,45,Femenino,KRAS,13.3,44,Respondedor,20.6
+PAC-005,65,Masculino,EGFR,4.6,88,No Respondedor,7.8
+PAC-006,75,Femenino,TP53,16.5,4,Respondedor,16.1
+PAC-007,43,Masculino,KRAS,14.9,33,No Respondedor,15.3
+PAC-008,67,Masculino,BRCA1,8.9,21,No Respondedor,8.1
+PAC-009,42,Masculino,TP53,14.3,71,Respondedor,19.1
+PAC-010,69,Femenino,EGFR,5.8,31,No Respondedor,10.2
+PAC-011,55,Masculino,TP53,20.4,76,Respondedor,22.2
+PAC-012,46,Masculino,EGFR,4.2,14,No Respondedor,7.1
+PAC-013,47,Masculino,TP53,15.7,72,Respondedor,21.1
+PAC-014,41,Femenino,Wild-Type,3.8,5,No Respondedor,9.3
+PAC-015,67,Masculino,TP53,16.5,29,Respondedor,20.2
+PAC-016,61,Masculino,KRAS,12.1,31,Respondedor,16.1
+PAC-017,76,Femenino,EGFR,5.5,19,No Respondedor,10.1
+PAC-018,74,Femenino,TP53,22.3,58,Respondedor,23.4
+PAC-019,63,Femenino,KRAS,8.6,71,Respondedor,17.3
+PAC-020,69,Femenino,TP53,11.2,57,Respondedor,13
+PAC-021,53,Femenino,KRAS,15.6,61,Respondedor,18.5
+PAC-022,39,Femenino,KRAS,14.7,38,Respondedor,20.5
+PAC-023,62,Femenino,TP53,11.1,68,Respondedor,14.2
+PAC-024,44,Masculino,TP53,13.7,71,Respondedor,13.6
+PAC-025,42,Femenino,KRAS,12.2,37,Respondedor,17.7
+PAC-026,67,Femenino,TP53,17.7,67,Respondedor,18.7
+PAC-027,46,Masculino,KRAS,12.1,31,No Respondedor,11.3
+PAC-028,76,Femenino,TP53,10.9,22,Respondedor,17.3
+PAC-029,54,Femenino,TP53,11.8,15,Respondedor,20.8
+PAC-030,44,Masculino,EGFR,4.8,28,No Respondedor,7.7
+PAC-031,61,Masculino,BRCA1,9.8,19,Respondedor,17
+PAC-032,39,Masculino,TP53,17.4,78,Respondedor,15.1
+PAC-033,55,Masculino,Wild-Type,5.9,35,No Respondedor,8.5
+PAC-034,58,Femenino,TP53,19.9,67,Respondedor,17.6
+PAC-035,76,Femenino,EGFR,4.2,77,No Respondedor,3.5
+PAC-036,75,Masculino,KRAS,13.5,86,Respondedor,20.4
+PAC-037,73,Masculino,TP53,15.4,74,No Respondedor,16
+PAC-038,58,Femenino,KRAS,8.4,56,No Respondedor,11.2
+PAC-039,53,Masculino,Wild-Type,8.2,41,No Respondedor,8.7
+PAC-040,78,Femenino,KRAS,11,16,No Respondedor,8.8
+PAC-041,59,Masculino,KRAS,10.9,95,Respondedor,16.5
+PAC-042,74,Femenino,BRCA1,11.8,3,Respondedor,13.7
+PAC-043,59,Masculino,KRAS,7.2,4,Respondedor,18.5
+PAC-044,71,Femenino,KRAS,16.6,55,Respondedor,19.5
+PAC-045,64,Femenino,TP53,16.1,17,Respondedor,19.7
+PAC-046,41,Masculino,TP53,12.7,21,Respondedor,13.3
+PAC-047,68,Masculino,BRCA1,13,94,Respondedor,18.1
+PAC-048,59,Masculino,KRAS,9.5,52,No Respondedor,13.2

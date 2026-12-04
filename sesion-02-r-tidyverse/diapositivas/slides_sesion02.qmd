@@ -1,0 +1,149 @@
+---
+title: "Sesión 2: R y tidyverse para Bioestadística"
+subtitle: "Manipulación de datos con dplyr y visualización científica con ggplot2"
+author: "CIIP LATAM — Programación Científica en Python y R"
+format:
+  revealjs:
+    theme: simple
+    logo: logo_ciip.png
+    slide-number: true
+    transition: fade
+    width: 1600
+    height: 900
+    margin: 0.08
+    code-line-numbers: true
+    highlight-style: github
+    embed-resources: true
+    footer: "CIIP LATAM | Programación Científica en Python y R para Bioestadística"
+execute:
+  echo: true
+  eval: false
+---
+
+```{=html}
+<style>
+.reveal {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1A1A1A;
+}
+.reveal h1, .reveal h2, .reveal h3 {
+  color: #0D2546;
+  font-weight: 700;
+}
+.reveal h2 {
+  border-bottom: 3px solid #36B6C9;
+  padding-bottom: 8px;
+  margin-left: 190px;
+}
+.reveal section::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  width: 150px;
+  height: 75px;
+  background-image: url("logo_ciip.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.callout-ciip {
+  background-color: #F0F8FA;
+  border-left: 6px solid #36B6C9;
+  padding: 16px 20px;
+  border-radius: 6px;
+  margin-top: 16px;
+}
+</style>
+```
+
+## Objetivos de la Sesión 2
+
+::: {.callout-ciip}
+**Meta práctica:** Depurar y analizar una cohorte clínica real de cáncer de mama ($n = 1,092$ pacientes, 37 variables) para generar estadística descriptiva reproducible y exportar **2 figuras científicas a 300 DPI** con `tidyverse`.
+:::
+
+* **Importación y control de calidad:** Detectar delimitadores regionales (`;`), estandarizar nombres de variables y generar reportes visuales (`summarytools` + `gt`).
+* **Manipulación tabular (`dplyr`):** Filtrar registros atípicos (`filter`), crear estratos pronósticos (`mutate` + `case_when`) y calcular medianas/RIC (`group_by` + `summarise`).
+* **Gramática de gráficos (`ggplot2`):** Construir figuras por capas (`datos + estética + geometría + escalas + tema`).
+
+---
+
+## Importación Real y Diagnóstico Visual
+
+Los archivos exportados desde Excel en español suelen utilizar **punto y coma (`;`)** como separador de columnas en lugar de coma (`,`):
+
+```r
+# Importación correcta del archivo clínico real:
+datos_crudos <- read_delim("data/breast_cancer_v003.csv", delim = ";", show_col_types = FALSE)
+
+# Diagnóstico visual completo en el Viewer de VS Code (histogramas + frecuencias):
+resumen_visual(cohorte_mama)
+```
+
+* **`read_delim(..., delim = ";")`:** Evita que las 37 columnas colapsen en una sola cadena de texto.
+* **Salida en ventana (`gt` + `summarytools`):** Renderiza tablas estilizadas e histogramas exploratorios directamente en el *Viewer* de VS Code.
+
+---
+
+## El flujo mental de `tidyverse`: el operador Pipe (`|>`)
+
+El operador **`|>`** se lee en español como **"y luego..."**. Conecta cada etapa del análisis clínico de arriba hacia abajo:
+
+```r
+cohorte_mama |>
+  filter(subtipo_pam50 != "NC") |>                     # 1. Depura casos sin clasificar
+  mutate(alto_riesgo = npi > 5.4) |>                   # 2. Define el punto de corte NPI
+  group_by(subtipo_pam50) |>                           # 3. Estratifica por subtipo PAM50
+  summarise(npi_mediana = median(npi), .groups = "drop") # 4. Calcula la mediana por grupo
+```
+
+* **Reproducibilidad clínica:** Cada criterio de inclusión o exclusión queda documentado en el script sin alterar manualmente el archivo CSV original.
+
+---
+
+## Los 5 verbos esenciales de `dplyr`
+
+| Verbo | Función bioestadística | Equivalente en Excel |
+| :--- | :--- | :--- |
+| **`filter()`** | Selecciona **filas** (pacientes que cumplen criterio) | Filtro por columna |
+| **`select()`** | Elige y renombra **columnas** (variables de interés) | Ocultar / renombrar columnas |
+| **`mutate()`** | Crea **nuevas variables** (`factor`, `case_when`) | Fórmula en columna nueva |
+| **`group_by()`** | Divide la cohorte en **estratos** (subtipo PAM50, grado) | Agrupar categorías |
+| **`summarise()`** | Colapsa cada estrato en **estadísticos** ($n$, mediana, RIC) | Tabla dinámica |
+
+---
+
+## Gramática de Gráficos en `ggplot2` (Capas con `+`)
+
+Mientras `dplyr` encadena transformaciones de datos con `|>`, **`ggplot2` superpone capas visuales con `+`**:
+
+1. **Datos (`data`):** El `tibble` limpio (`cohorte_mama`, $n = 1,090$).
+2. **Estética (`aes`):** Mapeo de variables hacia `x`, `y`, `fill` o `color`.
+3. **Geometrías (`geom_*`):** `geom_jitter()`, `geom_boxplot()`, `geom_point()`, `geom_smooth()`.
+4. **Anotaciones y escalas:** Umbrales clínicos (`geom_hline`) y paleta institucional CIIP.
+5. **Tema y exportación:** `theme_classic()` + `ggsave(..., dpi = 300)` en `output/`.
+
+---
+
+## Práctica Guiada (`practica/ejercicio_mama_tidyverse.R`)
+
+* **Bloques 0–1:** Configuración del entorno visual (`gt` + `dfSummary`) e importación de `breast_cancer_v003.csv` (`delim = ";"`).
+* **Bloques 2–3 (`# TODO 1–3`):** Exclusión de subtipo `"NC"` ($n = 1,090$), clasificación pronóstica por **NPI**, tabla resumen por PAM50 y contraste de Kruskal-Wallis ($\chi^2 = 149.49, p = 1.72 \times 10^{-30}$).
+* **Bloques 4–5 (`# TODO 4–5`):** Exportación automática de las **2 visualizaciones científicas**:
+  * `output/fig01_mama_npi_subtipo.png` (NPI por subtipo molecular con umbrales `3.4` y `5.4`).
+  * `output/fig02_mama_tamano_npi_grado.png` (Tamaño tumoral vs. NPI estratificado por grado histológico).
+
+---
+
+## Hallazgos Bioestadísticos Esperados ($n = 1,090$)
+
+| Subtipo PAM50 | $n$ | Edad mediana | Tamaño (mm) | NPI Mediana (RIC) | Supervivencia Global (meses) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Her2** | 101 | 56.0 | 25.0 | **5.04** (1.12) | 93.0 |
+| **Basal** | 102 | 55.1 | 25.0 | **4.08** (1.02) | 91.7 |
+| **LumB** | 272 | 65.0 | 25.0 | **4.06** (1.03) | 111.6 |
+| **claudin-low** | 104 | 60.1 | 20.0 | **4.05** (1.02) | 131.4 |
+| **Normal** | 68 | 55.8 | 22.5 | **4.04** (1.99) | 119.8 |
+| **LumA** | 443 | 61.4 | 20.0 | **4.02** (1.02) | 125.8 |
+
+* **Correlación Tamaño vs. NPI:** $\rho = 0.596$ ($p = 1.36 \times 10^{-105}$), escalonada en tres rectas paralelas según el grado histológico.

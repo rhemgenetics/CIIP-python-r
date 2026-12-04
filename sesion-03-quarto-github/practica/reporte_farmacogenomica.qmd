@@ -1,0 +1,112 @@
+---
+title: "Reporte Farmacogenómico: Fenotipos Metabólicos de CYP2D6"
+subtitle: "Sesión 3 — Publicación Científica Reproducible con Quarto"
+author: "Nombre del Alumno — CIIP LATAM"
+date: today
+format:
+  html:
+    theme: cosmo
+    embed-resources: true
+    # TODO 1: Borra el '#' de la siguiente línea para activar el índice automático lateral:
+    # toc: true
+    # TODO 2: Borra el '#' de la siguiente línea para ocultar el código detrás de un botón desplegable:
+    # code-fold: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## 1. Introducción Clínica
+
+El gen ***CYP2D6*** codifica una enzima hepática responsable del metabolismo de aproximadamente el 25 % de los fármacos de uso clínico (incluyendo analgésicos, antidepresivos y tamoxifeno). Según la actividad enzimática observada, los pacientes se clasifican en cuatro fenotipos metabólicos:
+
+* **Metabolizador Ultrarrápido (UM):** Actividad enzimática incrementada; riesgo de falla terapéutica o toxicidad por profármacos.
+* **Metabolizador Normal (NM):** Actividad enzimática estándar de referencia.
+* **Metabolizador Intermedio (IM):** Actividad reducida; puede requerir ajuste de dosis.
+* **Metabolizador Lento (PM):** Actividad nula o mínima; alto riesgo de reacciones adversas.
+
+---
+
+## 2. Datos y Estadística Descriptiva
+
+En el siguiente bloque generamos una cohorte clínica autocontenida de 32 pacientes evaluados mediante tasa metabólica plasmática (relación metabolito / fármaco base):
+
+```{r}
+#| label: datos-y-tabla
+library(tidyverse)
+
+set.seed(2026)
+
+cohorte_pgx <- tibble(
+  id_paciente = sprintf("PGX-%02d", 1:32),
+  fenotipo = factor(
+    rep(c("Ultrarrápido (UM)", "Normal (NM)", "Intermedio (IM)", "Lento (PM)"), each = 8),
+    levels = c("Lento (PM)", "Intermedio (IM)", "Normal (NM)", "Ultrarrápido (UM)")
+  ),
+  tasa_metabolica = round(c(
+    rnorm(8, mean = 2.15, sd = 0.25), # UM
+    rnorm(8, mean = 1.15, sd = 0.18), # NM
+    rnorm(8, mean = 0.58, sd = 0.12), # IM
+    rnorm(8, mean = 0.14, sd = 0.05)  # PM
+  ), 2) |> pmax(0.05)
+)
+
+resumen_pgx <- cohorte_pgx |>
+  group_by(fenotipo) |>
+  summarise(
+    Pacientes = n(),
+    Mediana   = median(tasa_metabolica),
+    RIC       = IQR(tasa_metabolica),
+    Minimo    = min(tasa_metabolica),
+    Maximo    = max(tasa_metabolica),
+    .groups   = "drop"
+  )
+
+# TODO 3: Borra el '#' de la siguiente línea para renderizar la tabla con formato de publicación:
+# knitr::kable(resumen_pgx, digits = 2, caption = "Tabla 1. Tasa metabólica plasmática por fenotipo CYP2D6.")
+```
+
+> **Nota reproducible:** Los valores de la Tabla 1 se calculan directamente desde los datos crudos cada vez que se compila este documento, eliminando errores de transcripción manual.
+
+---
+
+## 3. Visualización Científica
+
+```{r}
+#| label: fig-cyp2d6
+#| fig-cap: "Distribución de la tasa metabólica plasmática según el fenotipo de CYP2D6 (n = 32)."
+#| fig-width: 7.5
+#| fig-height: 4.5
+
+paleta_pgx <- c(
+  "Lento (PM)"        = "#7F8C8D",
+  "Intermedio (IM)"   = "#E69F00",
+  "Normal (NM)"       = "#36B6C9",
+  "Ultrarrápido (UM)" = "#0D2546"
+)
+
+ggplot(cohorte_pgx, aes(x = fenotipo, y = tasa_metabolica, fill = fenotipo)) +
+  geom_boxplot(alpha = 0.85, width = 0.5, outlier.shape = NA) +
+  geom_jitter(width = 0.12, size = 2.2, alpha = 0.75, color = "#1A1A1A") +
+  # TODO 4: Borra el '#' de la siguiente línea para trazar el umbral de referencia normal (1.0):
+  # geom_hline(yintercept = 1.0, linetype = "dashed", color = "#C0392B", linewidth = 0.9) +
+  scale_fill_manual(values = paleta_pgx) +
+  labs(
+    title = "Actividad Metabólica de CYP2D6 por Fenotipo Clínico",
+    subtitle = "Línea roja discontinua: umbral de referencia de actividad normal (1.0)",
+    x = "Fenotipo metabólico",
+    y = "Tasa metabólica (metabolito / fármaco)"
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(face = "bold", color = "#0D2546")
+  )
+```
+
+---
+
+## 4. Conclusión
+
+La integración de texto técnico, código en R y visualizaciones en Quarto permite generar reportes clínicos auditables en formato HTML o PDF listos para su control de versiones en GitHub.
