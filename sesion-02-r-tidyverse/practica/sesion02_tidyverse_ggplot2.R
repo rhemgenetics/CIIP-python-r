@@ -93,16 +93,16 @@ glimpse(cohorte_onco)
 cohorte_analitica <- cohorte_onco |>
   mutate(
     categoria_tmb = if_else(tmb_mut_mb >= 10, "TMB-Alto (>=10)", "TMB-Bajo (<10)"),
-    # TODO 1: Reemplaza la línea siguiente usando if_else(edad >= 60, "Adulto Mayor (>=60)", "Adulto (<60)")
-    grupo_edad = "Pendiente (activa el TODO 1)"
-  )
+    grupo_edad    = "Pendiente (activa el TODO 1)"
+  ) |>
+  # TODO 1: Borra el '#' de la siguiente línea para clasificar la edad en >=60 vs <60 años:
+  # mutate(grupo_edad = if_else(edad >= 60, "Adulto Mayor (>=60)", "Adulto (<60)")) |>
+  identity()
 
-# TODO 2: Descomenta las 3 líneas siguientes para filtrar pacientes con gen alterado != "Wild-Type"
-# y ordenarlos de mayor a menor supervivencia (slp_meses):
-cohorte_mutada <- cohorte_analitica
-# cohorte_mutada <- cohorte_analitica |>
-#   filter(gen_alterado != "Wild-Type") |>
-#   arrange(desc(slp_meses))
+cohorte_mutada <- cohorte_analitica |>
+  # TODO 2: Borra el '#' de la siguiente línea para filtrar pacientes con gen alterado distinto de "Wild-Type":
+  # filter(gen_alterado != "Wild-Type") |>
+  arrange(desc(slp_meses))
 
 print("--- PRIMEROS 8 PACIENTES DE LA COHORTE ANALÍTICA ---")
 print(head(cohorte_mutada, 8))
@@ -128,7 +128,7 @@ tabla_resumen_gen <- cohorte_analitica |>
 print("--- RESUMEN BIOESTADÍSTICO POR GEN ALTERADO ---")
 print(tabla_resumen_gen)
 
-test_wilcox <- wilcox.test(tmb_mut_mb ~ respuesta_inmuno, data = cohorte_analitica)
+test_wilcox <- wilcox.test(tmb_mut_mb ~ respuesta_inmuno, data = cohorte_analitica, exact = FALSE)
 cat(sprintf("\nPrueba de Mann-Whitney (TMB vs Respuesta): W = %.1f, p-valor = %.4g\n",
             test_wilcox$statistic, test_wilcox$p.value))
 
@@ -152,8 +152,8 @@ fig1_tmb <- ggplot(
   # TODO 4: Borra el '#' de la siguiente línea para superponer los puntos individuales de cada paciente:
   # geom_jitter(width = 0.15, size = 2.3, alpha = 0.75, color = "#1A1A1A") +
   geom_hline(yintercept = 10, linetype = "dashed", color = "#C0392B", linewidth = 0.8) +
-  annotate("text", x = 1.15, y = 10.7, label = "Umbral clínico TMB-Alto (10 mut/Mb)",
-           color = "#C0392B", size = 3.5, fontface = "bold") +
+  annotate("text", x = 0.65, y = 10.7, label = "Umbral clínico TMB-Alto (10 mut/Mb)",
+           color = "#C0392B", size = 3.5, fontface = "bold", hjust = 0) +
   scale_fill_manual(values = paleta_ciip) +
   labs(
     title = "Carga Mutacional Tumoral (TMB) según Alteración Genómica",
